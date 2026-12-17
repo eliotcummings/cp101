@@ -5,6 +5,7 @@ import zipfile
 
 os.makedirs("data/raw/tiger_tracts", exist_ok=True)
 os.makedirs("data/raw/lodes", exist_ok=True)
+os.makedirs("data/raw/acs", exist_ok=True)
 
 # census tracts for California (2023)
 tract_zip = "data/raw/tiger_tracts/tl_2023_06_tract.zip"
@@ -26,4 +27,3 @@ if not os.path.exists(od_file):
     url = "https://lehd.ces.census.gov/data/lodes/LODES8/ca/od/ca_od_main_JT00_2023.csv.gz"
     urllib.request.urlretrieve(url, od_file)
 
-print("done")
