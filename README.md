@@ -35,7 +35,7 @@ BART is widely utilized as a commuter service, providing critical access to job 
 
 ## Visualization 2: 45-Minute Employment Accessibility by BART Station
 
-<iframe src="visualizations/maps/45_min_station_job_access.html" width="100%" height="650" style="border: 1px solid #ddd; border-radius: 8px;" title="45-Minute Station Job Accessibility Map"></iframe>
+<iframe src="visualizations/maps/station_job_access_by_cutoff.html" width="100%" height="650" style="border: 1px solid #ddd; border-radius: 8px;" title="45-Minute Station Job Accessibility Map"></iframe>
 
 ## Limitations
 
