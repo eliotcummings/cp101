@@ -29,10 +29,13 @@ BART is widely utilized as a commuter service, providing critical access to job 
 4. **Equity layer.** ACS demographics for the block groups in each catchment are shown next to each station's job loss.
 5. **Maps** (`analysis/maps.py`, `build_maps.py`). One command rebuilds every map from the files in `data/`.
 
-## Visualization 1: Where
+## Visualization 1: BART Catchments 
 
+[View the BART catchments map](visualizations/maps/bart_catchments_demographics.html)
 
-## Vizualization 1: 
+## Visualization 2: 45-Minute Employment Accessibility by BART Station
+
+[View the interactive 45-minute employment accessibility map](visualizations/maps/45_min_station_job_access.html)
 
 ## Limitations
 
