@@ -12,10 +12,14 @@ main,
 .container {
   background-color: #0047AB !important;
   color: #FFFFFF !important;
+  }
+.page-header {
+  background-color: #0047AB !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
 }
-.page-header,
-.site-header {
-  background-color: #003580 !important;
+.page-header .project-name,
+.page-header .project-tagline {
   color: #FFFFFF !important;
 }
 h1 {
