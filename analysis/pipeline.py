@@ -136,9 +136,9 @@ def make_map(tracts, table, meters):
     tracts["density"] = np.log10(tracts["C000"] / (tracts.geometry.area / 1000000) + 1)
 
     fig, ax = plt.subplots(figsize=(8, 9))
-    tracts.plot(ax=ax, column="density", cmap="Greys", legend=True,
+    tracts.plot(ax=ax, column="density", cmap="Blues", legend=True,
                 legend_kwds={"label": "Jobs per sq km (log10 scale)"})
-    table.plot(ax=ax, color="red", markersize=table["jobs_total"] / 1000 + 5)
+    table.plot(ax=ax, color="#334155", markersize=table["jobs_total"] / 1000 + 5)
     ax.set_title("BART stations and jobs within " + str(meters) + " m")
     ax.set_xlabel("Easting (meters)")
     ax.set_ylabel("Northing (meters)")
@@ -150,7 +150,8 @@ def chart_top_stations(all_results):
     table = all_results.pivot_table(index="stop_name", columns="radius", values="jobs_total")
     table = table.sort_values(1000).tail(10)
 
-    ax = table.plot(kind="barh", figsize=(8, 6))
+    ax = table.plot(kind="barh", figsize=(8, 6),
+                    color=["#9ecae1", "#4292c6", "#08519c"])
     ax.set_title("Top 10 stations by jobs within walking distance")
     ax.set_xlabel("Jobs (count)")
     ax.set_ylabel("Station")
@@ -163,7 +164,8 @@ def chart_by_county(all_results):
     table = all_results.groupby(["county", "radius"])["jobs_total"].mean().unstack()
     table = table.sort_values(1000)
 
-    ax = table.plot(kind="barh", figsize=(8, 5))
+    ax = table.plot(kind="barh", figsize=(8, 5),
+                    color=["#9ecae1", "#4292c6", "#08519c"])
     ax.set_title("Average jobs within walking distance of a station, by county")
     ax.set_xlabel("Average jobs per station (count)")
     ax.set_ylabel("County")
@@ -174,7 +176,14 @@ def chart_by_county(all_results):
 
 def chart_lowwage(all_results):
     fig, ax = plt.subplots(figsize=(7, 5))
-    all_results.boxplot(column="lowwage_pct", by="radius", ax=ax)
+    all_results.boxplot(
+        column="lowwage_pct",
+        by="radius",
+        ax=ax,
+        patch_artist=True,
+        boxprops={"facecolor": "#9ecae1", "edgecolor": "#08519c"},
+        medianprops={"color": "#334155"}
+    )
     plt.suptitle("")
     ax.set_title("Share of nearby jobs that are low wage, by radius")
     ax.set_xlabel("Radius (m)")
