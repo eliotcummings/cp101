@@ -4,9 +4,12 @@ layout: default
 
 ## Summary
 
-BART plans to cut service in 2027 because of its fiscal cliff. We ask how much those cuts reduce the number of jobs people can reach by BART, and whether the losses fall harder on some communities than others. This page walks through the data, the Python workflow, and three interactive maps built from it.
+BART is experiencing a fiscal cliff. Bay Area residents recently voted on Measure RTM, a tax measure to fund regional transportation operations and administration. Although the measure passed, the 2027 Alternative Service Plan would have resulted in station closures and line headways cut to once every 30 minutes on the Blue, Yellow, and Orange lines.
 
-**Research question.** How do the planned 2027 BART frequency reductions (30-minute headways on the Yellow, Blue and Orange lines) change employment accessibility in the five BART counties, and are the losses concentrated in disadvantaged communities?
+BART is widely utilized as a commuter service, providing critical access to job opportunities across the Bay Area. The longer waits and closed stations could decrease the number of jobs riders could reach, potentially spreading those losses unevenly. We aim to understand how job accessibility changes with the proposed cuts, with a focus on equity for historically marginalized or disadvantaged communities. This GitHub page walks through our data, workflow, analysis, and results.
+
+**Research question.** How will BART's planned 2027 frequency reductions, 30-minute headways on the Yellow, Blue, and Orange lines and proposed station closures, affect employment accessibility for Bay Area residents? Are the resulting employment accessibility losses disproportionately concentrated in socioeconomically and demographically disadvantaged communities?  
+
 
 **What we found so far**
 
@@ -68,17 +71,15 @@ Block groups in each station's catchment are shaded by median income, population
 
 ## Limitations
 
-**GTFS.** BART's trip data records every departure separately, so there is no simple way to change a line's headway. We model the cuts by raising the expected wait, and we remove the Red and Green lines from routing.
+**GTFS.** To model the proposed service cutoffs, we used the expected wait time and only analyzed the Blue, Yellow, and Orange lines. As the BART GTFS data records each departure as a separate observation, this was our imperfect, though best, choice. 
 
-**Behavior.** We assume riders arrive at random and do not plan around the timetable. Many commuters must reach work at a set time, so this is a reasonable but imperfect choice.
+**Behavior.** In order to proceed through our analysis, we assume riders arrive at random and do not plan around the timetable, so that we can use the expected value of ridership time. While this is an imperfect decision in the research design, it was a choice we had to make for our analysis to remain within a reasonable scope.
 
-**Catchments.** A half-mile walk and a 15-minute drive are strong assumptions. We do not account for traffic, parking, biking or transfers from other transit.
+**Catchments.** In this model we assume a half-mile walk and a 15-minute drive to build our catchment areas. We were not able to account for other exogenous variables like traffic, parking, accessibility, walking time, or other modes of transportation (biking, scooter). 
 
-**Geography.** We work at the block group level, the smallest unit with LODES and ACS data. Population-weighted centroids can snap to street nodes outside the reachable network, so some places within walking distance are left out of a catchment (the Modifiable Areal Unit Problem).
+**Geography.** We work at the block group level, the smallest unit with LODES and ACS data. Population-weighted centroids can snap to street nodes outside the reachable network, so some places within walking distance are excluded from the catchment zone.
 
 **Data.** LODES counts jobs where they are located, not who holds them, excludes the self-employed, and reports wages in three bands. Our "low-wage" group is roughly the lowest third. Accessibility is a yes or no, so a 44-minute trip counts the same as a 10-minute trip.
-
-**Equity.** Station-level correlations rest on a few dozen catchments and describe patterns, not individual experiences.
 
 ## Reproduce this analysis
 
