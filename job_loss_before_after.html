@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    
+<style>
+.panel {position:absolute; z-index:1000; background:rgba(255,255,255,.95); padding:10px 12px;
+  border-radius:6px; box-shadow:0 1px 6px rgba(0,0,0,.3); font:13px/1.4 -apple-system,Segoe UI,Arial,sans-serif;
+  color:#222; max-width:260px}
+.panel h4 {margin:0 0 6px; font-size:14px}
+.panel button {border:1px solid #888; background:#fff; padding:3px 9px; margin-right:4px; border-radius:4px; cursor:pointer}
+.panel button.on {background:#222; color:#fff; border-color:#222}
+.panel input[type=range] {width:100%}
+.panel .sw {display:inline-block; width:12px; height:12px; margin-right:5px; vertical-align:-2px; border:1px solid #777}
+.panel .small {font-size:11px; color:#555}
+</style>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_79c5217133b1c0de2f94cd4e7673d4df {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    <div class="panel" style="top:10px; right:10px"><h4>Jobs reachable in 45 minutes</h4><div style="margin-bottom:6px"><button id="bwalk" class="on">Walk to BART</button><button id="bdrive">Drive to BART</button></div><div style="margin-bottom:4px"><button id="bplay">Play</button> <b id="tlabel">Before cuts</b></div><input id="tslider" type="range" min="0" max="100" value="0"><div><b id="ttotal"></b> <span id="tpct"></span></div><div style="margin:6px 0 2px"><b>Share of jobs lost</b></div><div><span class="sw" style="background:#fee8c8"></span>under 10%</div><div><span class="sw" style="background:#fdbb84"></span>10-25%</div><div><span class="sw" style="background:#fc8d59"></span>25-50%</div><div><span class="sw" style="background:#e34a33"></span>50-75%</div><div><span class="sw" style="background:#b30000"></span>75% or more</div><div><span class="sw" style="background:#fff;border-style:dashed"></span>no result</div><div class="small" style="margin-top:6px">Dot size shows jobs reachable from the station catchment.</div></div>
+    
+            <div class="folium-map" id="map_79c5217133b1c0de2f94cd4e7673d4df" ></div>
+        
+</body>
+<script>
+    
+    window.addEventListener('load', function() {
+
+var DATA = [{"station": "Milpitas", "mode": "walk", "lat": 37.4102823600767, "lon": -121.891094084176, "pre": 0.0, "post": 0.0, "lost": 0.0, "pct": null, "note": "no jobs reachable before the cut", "color": "#ffffff"}, {"station": "Berryessa/North San Jose", "mode": "walk", "lat": 37.3684782893242, "lon": -121.874693843109, "pre": 0.0, "post": 0.0, "lost": 0.0, "pct": null, "note": "no jobs reachable before the cut", "color": "#ffffff"}, {"station": "Civic Center/UN Plaza", "mode": "walk", "lat": 37.7793938605005, "lon": -122.413936415202, "pre": 3398.0, "post": 3281.0, "lost": 117.0, "pct": 3.4, "note": "", "color": "#fee8c8"}, {"station": "Concord", "mode": "walk", "lat": 37.973824985972, "lon": -122.029062022602, "pre": 47.0, "post": 16.0, "lost": 31.0, "pct": 66.0, "note": "", "color": "#e34a33"}, {"station": "Colma", "mode": "walk", "lat": 37.6846216070051, "lon": -122.466223155691, "pre": 249.0, "post": 232.0, "lost": 17.0, "pct": 6.8, "note": "", "color": "#fee8c8"}, {"station": "El Cerrito Plaza", "mode": "walk", "lat": 37.9026352277582, "lon": -122.298948406704, "pre": 753.0, "post": 336.0, "lost": 417.0, "pct": 55.4, "note": "", "color": "#e34a33"}, {"station": "Daly City", "mode": "walk", "lat": 37.7063332132919, "lon": -122.468911907479, "pre": 925.0, "post": 915.0, "lost": 10.0, "pct": 1.1, "note": "", "color": "#fee8c8"}, {"station": "North Concord/Martinez", "mode": "walk", "lat": 38.003324516664, "lon": -122.024552314645, "pre": 0.0, "post": 0.0, "lost": 0.0, "pct": null, "note": "no jobs reachable before the cut", "color": "#ffffff"}, {"station": "Fremont", "mode": "walk", "lat": 37.5574744272279, "lon": -121.976626395185, "pre": 0.0, "post": 0.0, "lost": 0.0, "pct": null, "note": "no jobs reachable before the cut", "color": "#ffffff"}, {"station": "Glen Park", "mode": "walk", "lat": 37.7331123952637, "lon": -122.433790088045, "pre": 1074.0, "post": 1025.0, "lost": 49.0, "pct": 4.6, "note": "", "color": "#fee8c8"}, {"station": "Hayward", "mode": "walk", "lat": 37.6696973833274, "lon": -122.086959952854, "pre": 130.0, "post": 80.0, "lost": 50.0, "pct": 38.5, "note": "", "color": "#fc8d59"}, {"station": "El Cerrito del Norte", "mode": "walk", "lat": 37.9251924163554, "lon": -122.316915121642, "pre": 119.0, "post": 57.0, "lost": 62.0, "pct": 52.1, "note": "", "color": "#e34a33"}, {"station": "Coliseum", "mode": "walk", "lat": 37.7536887469179, "lon": -122.196859213215, "pre": 122.0, "post": 121.0, "lost": 1.0, "pct": 0.8, "note": "", "color": "#fee8c8"}, {"station": "Downtown Berkeley", "mode": "walk", "lat": 37.8703161112147, "lon": -122.268158820016, "pre": 444.0, "post": 163.0, "lost": 281.0, "pct": 63.3, "note": "", "color": "#e34a33"}, {"station": "Bay Fair", "mode": "walk", "lat": 37.6969162029574, "lon": -122.12645962978, "pre": 300.0, "post": 271.0, "lost": 29.0, "pct": 9.7, "note": "", "color": "#fee8c8"}, {"station": "Balboa Park", "mode": "walk", "lat": 37.7213505883779, "lon": -122.44758735767, "pre": 1215.0, "post": 1191.0, "lost": 24.0, "pct": 2.0, "note": "", "color": "#fee8c8"}, {"station": "San Bruno", "mode": "walk", "lat": 37.6377037423951, "lon": -122.416266662829, "pre": 83.0, "post": 68.0, "lost": 15.0, "pct": 18.1, "note": "", "color": "#fdbb84"}, {"station": "South Hayward", "mode": "walk", "lat": 37.634350570343, "lon": -122.057197308553, "pre": 38.0, "post": 37.0, "lost": 1.0, "pct": 2.6, "note": "", "color": "#fee8c8"}, {"station": "Walnut Creek", "mode": "walk", "lat": 37.9058139328338, "lon": -122.067329383169, "pre": 0.0, "post": 0.0, "lost": 0.0, "pct": null, "note": "no jobs reachable before the cut", "color": "#ffffff"}, {"station": "North Berkeley", "mode": "walk", "lat": 37.8740097554117, "lon": -122.283544060367, "pre": 699.0, "post": 327.0, "lost": 372.0, "pct": 53.2, "note": "", "color": "#e34a33"}, {"station": "Orinda", "mode": "walk", "lat": 37.8784313684386, "lon": -122.183753690619, "pre": 0.0, "post": 0.0, "lost": 0.0, "pct": null, "note": "no jobs reachable before the cut", "color": "#ffffff"}, {"station": "West Oakland", "mode": "walk", "lat": 37.8048870945098, "lon": -122.295160827481, "pre": 595.0, "post": 581.0, "lost": 14.0, "pct": 2.4, "note": "", "color": "#fee8c8"}, {"station": "San Leandro", "mode": "walk", "lat": 37.7217854147682, "lon": -122.160750697026, "pre": 152.0, "post": 148.0, "lost": 4.0, "pct": 2.6, "note": "", "color": "#fee8c8"}, {"station": "16th St/Mission", "mode": "walk", "lat": 37.7650542394307, "lon": -122.419708143055, "pre": 2286.0, "post": 2213.0, "lost": 73.0, "pct": 3.2, "note": "", "color": "#fee8c8"}, {"station": "24th St/Mission", "mode": "walk", "lat": 37.7522314520503, "lon": -122.418467876348, "pre": 2638.0, "post": 2570.0, "lost": 68.0, "pct": 2.6, "note": "", "color": "#fee8c8"}, {"station": "12th St/Oakland City Center", "mode": "walk", "lat": 37.803590164697, "lon": -122.271676046184, "pre": 1241.0, "post": 1237.0, "lost": 4.0, "pct": 0.3, "note": "", "color": "#fee8c8"}, {"station": "Union City", "mode": "walk", "lat": 37.5907343158316, "lon": -122.017256014314, "pre": 9.0, "post": 3.0, "lost": 6.0, "pct": 66.7, "note": "", "color": "#e34a33"}, {"station": "West Dublin/Pleasanton", "mode": "walk", "lat": 37.6997506993021, "lon": -121.928077098169, "pre": 0.0, "post": 0.0, "lost": 0.0, "pct": null, "note": "no jobs reachable before the cut", "color": "#ffffff"}, {"station": "Millbrae", "mode": "walk", "lat": 37.6001940990367, "lon": -122.386850498791, "pre": 20.0, "post": null, "lost": null, "pct": null, "note": "no post-cut result in notebook output (missing, not zero loss)", "color": "#ffffff"}, {"station": "Montgomery St", "mode": "walk", "lat": 37.7894495203097, "lon": -122.401174710318, "pre": 805.0, "post": 781.0, "lost": 24.0, "pct": 3.0, "note": "", "color": "#fee8c8"}, {"station": "Dublin/Pleasanton", "mode": "walk", "lat": 37.7016817846629, "lon": -121.899073968016, "pre": 26.0, "post": 16.0, "lost": 10.0, "pct": 38.5, "note": "", "color": "#fc8d59"}, {"station": "Lake Merritt", "mode": "walk", "lat": 37.7972929523469, "lon": -122.265226834517, "pre": 1001.0, "post": 1001.0, "lost": 0.0, "pct": 0.0, "note": "", "color": "#fee8c8"}, {"station": "Pleasant Hill/Contra Costa Centre", "mode": "walk", "lat": 37.9284417960497, "lon": -122.05597839551, "pre": 285.0, "post": 100.0, "lost": 185.0, "pct": 64.9, "note": "", "color": "#e34a33"}, {"station": "MacArthur", "mode": "walk", "lat": 37.8290833007831, "lon": -122.2670634888, "pre": 926.0, "post": 925.0, "lost": 1.0, "pct": 0.1, "note": "", "color": "#fee8c8"}, {"station": "Powell St", "mode": "walk", "lat": 37.7848708970272, "lon": -122.407017659009, "pre": 1919.0, "post": 1845.0, "lost": 74.0, "pct": 3.9, "note": "", "color": "#fee8c8"}, {"station": "Richmond", "mode": "walk", "lat": 37.9367631241509, "lon": -122.352976551117, "pre": 163.0, "post": 147.0, "lost": 16.0, "pct": 9.8, "note": "", "color": "#fee8c8"}, {"station": "Rockridge", "mode": "walk", "lat": 37.8447393103063, "lon": -122.251314633161, "pre": 491.0, "post": 485.0, "lost": 6.0, "pct": 1.2, "note": "", "color": "#fee8c8"}, {"station": "San Francisco International Airport", "mode": "walk", "lat": 37.6159976795019, "lon": -122.392414075528, "pre": 0.0, "post": 0.0, "lost": 0.0, "pct": null, "note": "no jobs reachable before the cut", "color": "#ffffff"}, {"station": "Embarcadero", "mode": "walk", "lat": 37.7928539134749, "lon": -122.39690099448, "pre": 785.0, "post": 759.0, "lost": 26.0, "pct": 3.3, "note": "", "color": "#fee8c8"}, {"station": "Pittsburg/Bay Point", "mode": "walk", "lat": 38.0189141968183, "lon": -121.943980096162, "pre": 0.0, "post": 0.0, "lost": 0.0, "pct": null, "note": "no jobs reachable before the cut", "color": "#ffffff"}, {"station": "Castro Valley", "mode": "walk", "lat": 37.6907479765293, "lon": -122.075606692791, "pre": 69.0, "post": 20.0, "lost": 49.0, "pct": 71.0, "note": "", "color": "#e34a33"}, {"station": "Lafayette", "mode": "walk", "lat": 37.8931856835703, "lon": -122.124647334848, "pre": 154.0, "post": 51.0, "lost": 103.0, "pct": 66.9, "note": "", "color": "#e34a33"}, {"station": "South San Francisco", "mode": "walk", "lat": 37.6642105386682, "lon": -122.443977662348, "pre": 386.0, "post": 337.0, "lost": 49.0, "pct": 12.7, "note": "", "color": "#fdbb84"}, {"station": "19th St/Oakland", "mode": "walk", "lat": 37.8084932873918, "lon": -122.268653973491, "pre": 810.0, "post": 808.0, "lost": 2.0, "pct": 0.2, "note": "", "color": "#fee8c8"}, {"station": "Ashby", "mode": "walk", "lat": 37.852574650613, "lon": -122.269993962393, "pre": 1072.0, "post": 533.0, "lost": 539.0, "pct": 50.3, "note": "", "color": "#e34a33"}, {"station": "Fruitvale", "mode": "walk", "lat": 37.7748944572465, "lon": -122.224179418001, "pre": 382.0, "post": 381.0, "lost": 1.0, "pct": 0.3, "note": "", "color": "#fee8c8"}, {"station": "Warm Springs/South Fremont", "mode": "walk", "lat": 37.5023349704034, "lon": -121.939433027935, "pre": 0.0, "post": 0.0, "lost": 0.0, "pct": null, "note": "no jobs reachable before the cut", "color": "#ffffff"}, {"station": "Antioch", "mode": "walk", "lat": 37.9953927294908, "lon": -121.780433364897, "pre": 0.0, "post": 0.0, "lost": 0.0, "pct": null, "note": "no jobs reachable before the cut", "color": "#ffffff"}, {"station": "Pittsburg Center", "mode": "walk", "lat": 38.0169460634605, "lon": -121.88947015599, "pre": 0.0, "post": 0.0, "lost": 0.0, "pct": null, "note": "no jobs reachable before the cut", "color": "#ffffff"}, {"station": "Milpitas", "mode": "drive", "lat": 37.4102823600767, "lon": -121.891094084176, "pre": 11.0, "post": 8.0, "lost": 3.0, "pct": 27.3, "note": "", "color": "#fc8d59"}, {"station": "Berryessa/North San Jose", "mode": "drive", "lat": 37.3684782893242, "lon": -121.874693843109, "pre": 4.0, "post": 4.0, "lost": 0.0, "pct": 0.0, "note": "", "color": "#fee8c8"}, {"station": "Civic Center/UN Plaza", "mode": "drive", "lat": 37.7793938605005, "lon": -122.413936415202, "pre": 3337.0, "post": 3229.0, "lost": 108.0, "pct": 3.2, "note": "", "color": "#fee8c8"}, {"station": "Concord", "mode": "drive", "lat": 37.973824985972, "lon": -122.029062022602, "pre": 376.0, "post": 156.0, "lost": 220.0, "pct": 58.5, "note": "", "color": "#e34a33"}, {"station": "Colma", "mode": "drive", "lat": 37.6846216070051, "lon": -122.466223155691, "pre": 2201.0, "post": 2050.0, "lost": 151.0, "pct": 6.9, "note": "", "color": "#fee8c8"}, {"station": "El Cerrito Plaza", "mode": "drive", "lat": 37.9026352277582, "lon": -122.298948406704, "pre": 2072.0, "post": 935.0, "lost": 1137.0, "pct": 54.9, "note": "", "color": "#e34a33"}, {"station": "Daly City", "mode": "drive", "lat": 37.7063332132919, "lon": -122.468911907479, "pre": 3488.0, "post": 3432.0, "lost": 56.0, "pct": 1.6, "note": "", "color": "#fee8c8"}, {"station": "North Concord/Martinez", "mode": "drive", "lat": 38.003324516664, "lon": -122.024552314645, "pre": 110.0, "post": 95.0, "lost": 15.0, "pct": 13.6, "note": "", "color": "#fdbb84"}, {"station": "Fremont", "mode": "drive", "lat": 37.5574744272279, "lon": -121.976626395185, "pre": 156.0, "post": 25.0, "lost": 131.0, "pct": 84.0, "note": "", "color": "#b30000"}, {"station": "Glen Park", "mode": "drive", "lat": 37.7331123952637, "lon": -122.433790088045, "pre": 4471.0, "post": 4310.0, "lost": 161.0, "pct": 3.6, "note": "", "color": "#fee8c8"}, {"station": "Hayward", "mode": "drive", "lat": 37.6696973833274, "lon": -122.086959952854, "pre": 1165.0, "post": 671.0, "lost": 494.0, "pct": 42.4, "note": "", "color": "#fc8d59"}, {"station": "El Cerrito del Norte", "mode": "drive", "lat": 37.9251924163554, "lon": -122.316915121642, "pre": 1632.0, "post": 872.0, "lost": 760.0, "pct": 46.6, "note": "", "color": "#fc8d59"}, {"station": "Coliseum", "mode": "drive", "lat": 37.7536887469179, "lon": -122.196859213215, "pre": 2398.0, "post": 2353.0, "lost": 45.0, "pct": 1.9, "note": "", "color": "#fee8c8"}, {"station": "Downtown Berkeley", "mode": "drive", "lat": 37.8703161112147, "lon": -122.268158820016, "pre": 2257.0, "post": 837.0, "lost": 1420.0, "pct": 62.9, "note": "", "color": "#e34a33"}, {"station": "Bay Fair", "mode": "drive", "lat": 37.6969162029574, "lon": -122.12645962978, "pre": 597.0, "post": 526.0, "lost": 71.0, "pct": 11.9, "note": "", "color": "#fdbb84"}, {"station": "Balboa Park", "mode": "drive", "lat": 37.7213505883779, "lon": -122.44758735767, "pre": 4397.0, "post": 4334.0, "lost": 63.0, "pct": 1.4, "note": "", "color": "#fee8c8"}, {"station": "San Bruno", "mode": "drive", "lat": 37.6377037423951, "lon": -122.416266662829, "pre": 1456.0, "post": 1284.0, "lost": 172.0, "pct": 11.8, "note": "", "color": "#fdbb84"}, {"station": "South Hayward", "mode": "drive", "lat": 37.634350570343, "lon": -122.057197308553, "pre": 351.0, "post": 346.0, "lost": 5.0, "pct": 1.4, "note": "", "color": "#fee8c8"}, {"station": "Walnut Creek", "mode": "drive", "lat": 37.9058139328338, "lon": -122.067329383169, "pre": 483.0, "post": 171.0, "lost": 312.0, "pct": 64.6, "note": "", "color": "#e34a33"}, {"station": "North Berkeley", "mode": "drive", "lat": 37.8740097554117, "lon": -122.283544060367, "pre": 2333.0, "post": 1131.0, "lost": 1202.0, "pct": 51.5, "note": "", "color": "#e34a33"}, {"station": "Orinda", "mode": "drive", "lat": 37.8784313684386, "lon": -122.183753690619, "pre": 339.0, "post": 327.0, "lost": 12.0, "pct": 3.5, "note": "", "color": "#fee8c8"}, {"station": "West Oakland", "mode": "drive", "lat": 37.8048870945098, "lon": -122.295160827481, "pre": 1393.0, "post": 1362.0, "lost": 31.0, "pct": 2.2, "note": "", "color": "#fee8c8"}, {"station": "San Leandro", "mode": "drive", "lat": 37.7217854147682, "lon": -122.160750697026, "pre": 2024.0, "post": 1965.0, "lost": 59.0, "pct": 2.9, "note": "", "color": "#fee8c8"}, {"station": "16th St/Mission", "mode": "drive", "lat": 37.7650542394307, "lon": -122.419708143055, "pre": 5379.0, "post": 5237.0, "lost": 142.0, "pct": 2.6, "note": "", "color": "#fee8c8"}, {"station": "24th St/Mission", "mode": "drive", "lat": 37.7522314520503, "lon": -122.418467876348, "pre": 6137.0, "post": 5966.0, "lost": 171.0, "pct": 2.8, "note": "", "color": "#fee8c8"}, {"station": "12th St/Oakland City Center", "mode": "drive", "lat": 37.803590164697, "lon": -122.271676046184, "pre": 2058.0, "post": 2052.0, "lost": 6.0, "pct": 0.3, "note": "", "color": "#fee8c8"}, {"station": "Union City", "mode": "drive", "lat": 37.5907343158316, "lon": -122.017256014314, "pre": 187.0, "post": 89.0, "lost": 98.0, "pct": 52.4, "note": "", "color": "#e34a33"}, {"station": "West Dublin/Pleasanton", "mode": "drive", "lat": 37.6997506993021, "lon": -121.928077098169, "pre": 72.0, "post": 67.0, "lost": 5.0, "pct": 6.9, "note": "", "color": "#fee8c8"}, {"station": "Millbrae", "mode": "drive", "lat": 37.6001940990367, "lon": -122.386850498791, "pre": 149.0, "post": null, "lost": null, "pct": null, "note": "no post-cut result in notebook output (missing, not zero loss)", "color": "#ffffff"}, {"station": "Montgomery St", "mode": "drive", "lat": 37.7894495203097, "lon": -122.401174710318, "pre": 1215.0, "post": 1182.0, "lost": 33.0, "pct": 2.7, "note": "", "color": "#fee8c8"}, {"station": "Dublin/Pleasanton", "mode": "drive", "lat": 37.7016817846629, "lon": -121.899073968016, "pre": 59.0, "post": 27.0, "lost": 32.0, "pct": 54.2, "note": "", "color": "#e34a33"}, {"station": "Lake Merritt", "mode": "drive", "lat": 37.7972929523469, "lon": -122.265226834517, "pre": 2509.0, "post": 2504.0, "lost": 5.0, "pct": 0.2, "note": "", "color": "#fee8c8"}, {"station": "Pleasant Hill/Contra Costa Centre", "mode": "drive", "lat": 37.9284417960497, "lon": -122.05597839551, "pre": 907.0, "post": 336.0, "lost": 571.0, "pct": 63.0, "note": "", "color": "#e34a33"}, {"station": "MacArthur", "mode": "drive", "lat": 37.8290833007831, "lon": -122.2670634888, "pre": 3591.0, "post": 3582.0, "lost": 9.0, "pct": 0.3, "note": "", "color": "#fee8c8"}, {"station": "Powell St", "mode": "drive", "lat": 37.7848708970272, "lon": -122.407017659009, "pre": 7872.0, "post": 7620.0, "lost": 252.0, "pct": 3.2, "note": "", "color": "#fee8c8"}, {"station": "Richmond", "mode": "drive", "lat": 37.9367631241509, "lon": -122.352976551117, "pre": 549.0, "post": 505.0, "lost": 44.0, "pct": 8.0, "note": "", "color": "#fee8c8"}, {"station": "Rockridge", "mode": "drive", "lat": 37.8447393103063, "lon": -122.251314633161, "pre": 2793.0, "post": 2749.0, "lost": 44.0, "pct": 1.6, "note": "", "color": "#fee8c8"}, {"station": "San Francisco International Airport", "mode": "drive", "lat": 37.6159976795019, "lon": -122.392414075528, "pre": 133.0, "post": 130.0, "lost": 3.0, "pct": 2.3, "note": "", "color": "#fee8c8"}, {"station": "Embarcadero", "mode": "drive", "lat": 37.7928539134749, "lon": -122.39690099448, "pre": 4446.0, "post": 4299.0, "lost": 147.0, "pct": 3.3, "note": "", "color": "#fee8c8"}, {"station": "Pittsburg/Bay Point", "mode": "drive", "lat": 38.0189141968183, "lon": -121.943980096162, "pre": 204.0, "post": 74.0, "lost": 130.0, "pct": 63.7, "note": "", "color": "#e34a33"}, {"station": "Castro Valley", "mode": "drive", "lat": 37.6907479765293, "lon": -122.075606692791, "pre": 1346.0, "post": 412.0, "lost": 934.0, "pct": 69.4, "note": "", "color": "#e34a33"}, {"station": "Lafayette", "mode": "drive", "lat": 37.8931856835703, "lon": -122.124647334848, "pre": 734.0, "post": 206.0, "lost": 528.0, "pct": 71.9, "note": "", "color": "#e34a33"}, {"station": "South San Francisco", "mode": "drive", "lat": 37.6642105386682, "lon": -122.443977662348, "pre": 1591.0, "post": 1393.0, "lost": 198.0, "pct": 12.4, "note": "", "color": "#fdbb84"}, {"station": "19th St/Oakland", "mode": "drive", "lat": 37.8084932873918, "lon": -122.268653973491, "pre": 2860.0, "post": 2851.0, "lost": 9.0, "pct": 0.3, "note": "", "color": "#fee8c8"}, {"station": "Ashby", "mode": "drive", "lat": 37.852574650613, "lon": -122.269993962393, "pre": 3274.0, "post": 1668.0, "lost": 1606.0, "pct": 49.1, "note": "", "color": "#fc8d59"}, {"station": "Fruitvale", "mode": "drive", "lat": 37.7748944572465, "lon": -122.224179418001, "pre": 1310.0, "post": 1298.0, "lost": 12.0, "pct": 0.9, "note": "", "color": "#fee8c8"}, {"station": "Warm Springs/South Fremont", "mode": "drive", "lat": 37.5023349704034, "lon": -121.939433027935, "pre": 3.0, "post": 3.0, "lost": 0.0, "pct": 0.0, "note": "", "color": "#fee8c8"}, {"station": "Antioch", "mode": "drive", "lat": 37.9953927294908, "lon": -121.780433364897, "pre": 48.0, "post": 12.0, "lost": 36.0, "pct": 75.0, "note": "", "color": "#b30000"}, {"station": "Pittsburg Center", "mode": "drive", "lat": 38.0169460634605, "lon": -121.88947015599, "pre": 99.0, "post": 85.0, "lost": 14.0, "pct": 14.1, "note": "", "color": "#fdbb84"}];
+var map = map_79c5217133b1c0de2f94cd4e7673d4df;
+var mode = 'walk', t = 0, playing = false, timer = null;
+var maxJobs = Math.max.apply(null, DATA.map(function(d){return d.pre;}));
+var markers = [];
+
+function radiusFor(jobs) { return 3 + 26 * Math.sqrt(jobs / maxJobs); }
+function jobsAt(d) {
+  if (d.post === null) { return d.pre; }
+  return d.pre + (d.post - d.pre) * t;
+}
+function fmt(x) { return Math.round(x).toLocaleString(); }
+
+DATA.forEach(function(d) {
+  var mk = L.circleMarker([d.lat, d.lon], {weight: 1.2, color: '#444', fillOpacity: 0.85});
+  var lines = '<b>' + d.station + '</b><br>' + (d.mode === 'walk' ? 'Walking' : 'Driving') + ' to BART<br>' +
+    'Before cuts: ' + fmt(d.pre) + ' jobs<br>';
+  if (d.post === null) { lines += 'After cuts: no result in source data'; }
+  else { lines += 'After cuts: ' + fmt(d.post) + ' jobs<br>Lost: ' + fmt(d.lost) +
+    (d.pct === null ? '' : ' (' + d.pct.toFixed(1) + '%)'); }
+  if (d.note && d.post !== null) { lines += '<br><i>' + d.note + '</i>'; }
+  mk.bindTooltip(lines, {sticky: true});
+  d.marker = mk;
+  markers.push(mk);
+});
+
+function refresh() {
+  var totalPre = 0, totalNow = 0;
+  DATA.forEach(function(d) {
+    var mk = d.marker;
+    if (d.mode !== mode) { if (map.hasLayer(mk)) { map.removeLayer(mk); } return; }
+    if (!map.hasLayer(mk)) { mk.addTo(map); }
+    var j = jobsAt(d);
+    mk.setRadius(radiusFor(j));
+    var missing = (d.post === null || d.pre === 0);
+    mk.setStyle({fillColor: missing ? '#ffffff' : d.color, dashArray: missing ? '3' : null});
+    totalPre += d.pre;
+    if (d.post !== null) { totalNow += jobsAt(d); } else { totalPre -= d.pre; }
+  });
+  document.getElementById('tlabel').textContent = t < 0.02 ? 'Before cuts' : (t > 0.98 ? 'After cuts' : 'Transition');
+  document.getElementById('tslider').value = Math.round(t * 100);
+  document.getElementById('ttotal').textContent = fmt(totalNow) + ' of ' + fmt(totalPre) + ' jobs';
+  document.getElementById('tpct').textContent = totalPre > 0 ? (100 * (totalPre - totalNow) / totalPre).toFixed(1) + '% lost' : '';
+}
+
+function setMode(m2) {
+  mode = m2;
+  document.getElementById('bwalk').className = m2 === 'walk' ? 'on' : '';
+  document.getElementById('bdrive').className = m2 === 'drive' ? 'on' : '';
+  refresh();
+}
+
+function play() {
+  if (playing) { playing = false; clearInterval(timer); document.getElementById('bplay').textContent = 'Play'; return; }
+  playing = true;
+  document.getElementById('bplay').textContent = 'Pause';
+  if (t >= 1) { t = 0; }
+  timer = setInterval(function() {
+    t = Math.min(1, t + 0.02);
+    refresh();
+    if (t >= 1) { playing = false; clearInterval(timer); document.getElementById('bplay').textContent = 'Replay'; }
+  }, 40);
+}
+
+document.getElementById('bwalk').onclick = function() { setMode('walk'); };
+document.getElementById('bdrive').onclick = function() { setMode('drive'); };
+document.getElementById('bplay').onclick = play;
+document.getElementById('tslider').oninput = function() { t = this.value / 100; refresh(); };
+refresh();
+
+});
+    
+            var map_79c5217133b1c0de2f94cd4e7673d4df = L.map(
+                "map_79c5217133b1c0de2f94cd4e7673d4df",
+                {
+                    center: [37.78, -122.15],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 9,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_79c5217133b1c0de2f94cd4e7673d4df);
+
+            
+
+        
+    
+            var tile_layer_e2e76b9048950d8d7e0528313e6cfea5 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Tiles \u0026copy; Esri",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_e2e76b9048950d8d7e0528313e6cfea5.addTo(map_79c5217133b1c0de2f94cd4e7673d4df);
+        
+</script>
+</html>
