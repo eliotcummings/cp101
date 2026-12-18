@@ -2,7 +2,7 @@
 layout: default
 ---
 
-## Summary
+## Executive Summary and Motivations
 
 BART is experiencing a fiscal cliff. Bay Area residents recently voted on Measure RTM, a tax measure to fund regional transportation operations and administration. Although the measure passed, the 2027 Alternative Service Plan would have resulted in station closures and line headways cut to once every 30 minutes on the Blue, Yellow, and Orange lines.
 
