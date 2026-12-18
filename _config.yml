@@ -3,17 +3,3 @@ title: Employment Accessibility Analysis of BART Fiscal Cliff Service Cuts
 description: CP101 Group 11 Final Project
 ---
 ---
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Inter:wght@400;500&display=swap");
-
-$header-bg-color: #0b5394;
-$header-bg-color-secondary: #00a6a6;
-$section-headings-color: #0b5394;
-$body-link-color: #d9534f;
-
-@import "{{ site.theme }}";
-
-body { font-family: "Inter", sans-serif; }
-h1, h2, h3 { font-family: "Poppins", sans-serif; }
-
-.main-content table th { background: #eaf3fb; }
-.main-content iframe { border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,.15); }
