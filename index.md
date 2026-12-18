@@ -51,7 +51,7 @@ python analysis/data_download.py
 python build_maps.py
 ```
 
-Our [midterm report](Group11_midterm.pdf) shows how our project has evolved.
+Our [midterm report](Group11_midterm) shows how our project has evolved.
 
 ## Team
 
