@@ -9,7 +9,7 @@ BART is experiencing a fiscal cliff. Bay Area residents recently voted on Measur
 
 BART is widely utilized as a commuter service, providing critical access to job opportunities across the Bay Area. The longer waits and closed stations could decrease the number of jobs riders could reach, potentially spreading those losses unevenly. We aim to understand how job accessibility changes with the proposed cuts, with a focus on equity for historically marginalized or disadvantaged communities. This GitHub page walks through our data, workflow, analysis, and results.
 
-**Research question.** How will BART's planned 2027 frequency reductions, 30-minute headways on the Yellow, Blue, and Orange lines and proposed station closures, affect employment accessibility for Bay Area residents? Are the resulting employment accessibility losses disproportionately concentrated in socioeconomically and demographically disadvantaged communities?  
+**Research question:** How will BART's planned 2027 frequency reductions, 30-minute headways on the Yellow, Blue, and Orange lines and proposed station closures, affect employment accessibility for Bay Area residents? Are the resulting employment accessibility losses disproportionately concentrated in socioeconomically and demographically disadvantaged communities?  
 
 ## Data
 
