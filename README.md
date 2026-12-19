@@ -76,13 +76,13 @@ Block groups to station catchments: We snap each block group's population-weight
 
 <iframe src="visualizations/maps/bart_catchments_demographics.html" width="100%" height="650" style="border: 1px solid #ddd; border-radius: 8px;" title="45-Minute Station Job Accessibility Map"></iframe>
 
-Figure 1 introduces the catchments. The walk catchments hold 230,966 residents and the drive catchments 1,079,658. Most of the area shown is in Alameda and Contra Costa counties. 
+The walk catchments hold 230,966 residents and the drive catchments 1,079,658. Most of the area shown is in Alameda and Contra Costa counties. In the top right corner, click between walking and driving to the BART station, as well as between demographic variables. Click on a block group to further inspect it, then click out to return to the larger map.
 
 ## Visualization 2: 45-Minute Employment Accessibility by BART Station
 
 <iframe src="visualizations/maps/station_job_access_by_cutoff.html" width="100%" height="650" style="border: 1px solid #ddd; border-radius: 8px;" title="45-Minute Station Job Accessibility Map"></iframe>
 
-Accessible jobs before and after the cuts, for stations with a before-and-after result (36 walking, 48 driving; 46 driving at 30 minutes).
+Accessible jobs before and after the cuts, for stations with a before-and-after result (36 walking, 48 driving; 46 driving at 30 minutes). In the top right corner, click between walking and driving to the BART station, as well as inspect the three time cut-offs (30 min, 45 min, and 60 min).
 
 ## Walk and Drive Cut-offs By Time
 
@@ -118,7 +118,7 @@ Following our null hypothesis, we find no clear link between a station's job los
 
 ![Share of accessible jobs lost by income group of the station catchment, walking and driving](visualizations/chart_loss_vs_income.png)
 
-Though our analysis is thorough, with only a few dozen stations we also cannot rule out association between income level and losses from proposed BART service cuts. Because these are catchment-level figures, they say nothing about the people riding BART from any one block group. The income measure averages block-group medians weighted by population, which is not a true median, and leaves out the block groups with suppressed income.
+Figure 3 further shows the lack of significant correlation between median household income in catchment areas and share of reachable jobs lost after the service cuts, for both walking and driving. Though our analysis is thorough, with only a few dozen stations we also cannot rule out association between income level and losses from proposed BART service cuts. Because these are catchment-level figures, they say nothing about the people riding BART from any one block group. The income measure averages block-group medians weighted by population, which is not a true median, and leaves out the block groups with suppressed income.
 
 ## Limitations
 
