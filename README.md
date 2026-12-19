@@ -157,5 +157,5 @@ If the system must reduce service, these results suggest:
 
 -Don't use income alone to target mitigation. Because losses do not track income, a demographic only screen would miss several of the highest-loss stations. Use job loss and affected population together, and track demographic outcomes after implementation.
 
--Collect rider-level data before finalizing. BART ridership by origin, income and vehicle access would show who the stations' losses actually reach.
+-Collect rider level data before finalizing. BART ridership by origin, income and vehicle access would show who the stations' losses realistically reach.
 
