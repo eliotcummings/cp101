@@ -7,65 +7,59 @@ We estimate how many jobs people can reach by BART before and after the planned 
 
 ```
 analysis/
-  data_download.py   downloads TIGER tracts and LODES files into data/raw
-  pipeline.py        cleaning, spatial joins and catchment jobs (250 / 500 / 1000 m)
-  maps.py            functions that build the interactive HTML maps
-build_maps.py        builds every map and the summary numbers
-notebooks/           data_processing.ipynb (midterm), data_exploration_processing_2.ipynb (full accessibility analysis)
-data/processed/      outputs of the catchment pipeline
-data/results/        scenario results used by the maps (see below)
-maps/                standalone HTML maps shown on the site
-visualizations/      static charts and maps from the midterm
-docs/                midterm report
+  data_download.py   downloads raw data into data/raw
+  pipeline.py        cleaning, spatial joins and catchment jobs (midterm)
+notebooks/
+  data_processing.ipynb                midterm catchment pipeline
+  data_exploration_processing_2.ipynb  full accessibility analysis (routing, before/after cuts)
+  visualizations.ipynb                 builds the interactive maps
+data/raw/            downloaded inputs (not committed)
+data/processed/      outputs written by the notebooks
+visualizations/      static charts, plus maps/ with the HTML maps shown on the site
+station_access_scenarios.csv, station_scenarios_with_demographics.csv,
+catchment_block_groups.geojson, summary.json   result tables quoted in the README
 README.md            the web page (GitHub Pages renders it)
 ```
 
 ## Setup
 
-Python 3.12 or newer.
-
-```
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-The second notebook also needs `osmnx`, `r5py`, `pyrosm`, `lonboard`, `seaborn` and `contextily`, and a Java runtime for r5py.
+1. Python 3.12 and a Java runtime (r5py needs Java 21 or newer).
+2. Create the environment and install the packages:
+   ```
+   python -m venv .venv
+   source .venv/bin/activate
+   pip install -r requirements.txt
+   ```
+3. Copy `env.example` to `.env` and fill in your keys:
+   ```
+   CENSUS_API_KEY=your_key_here
+   CARTO_DB_API_KEY=your_key_here
+   ```
+   The Census key is free at https://api.census.gov/data/key_signup.html.
 
 ## Reproduce
 
-1. `python analysis/data_download.py` downloads the raw data (run from the repo root).
-2. `notebooks/data_processing.ipynb` runs the catchment pipeline and writes `data/processed/`.
-3. `python build_maps.py` writes the three maps to `maps/` and the numbers quoted on the page to `data/results/summary.json`.
+Run from the repo root, in this order:
 
-Each cleaning step prints and logs its row counts (`data/processed/cleaning_log.csv`).
+1. `python analysis/data_download.py` downloads TIGER tracts and block groups, LODES, the block group population centroids, BART GTFS and the Northern California OpenStreetMap extract (a large file; allow several minutes).
+2. Run `notebooks/data_exploration_processing_2.ipynb` with Restart & Run All. It downloads ACS data with your Census key, builds the walk and drive networks, routes with r5py, and writes the intermediate files in `data/processed/`.
+3. Run `notebooks/visualizations.ipynb` with Restart & Run All. It reads `data/processed/` and writes the maps to `visualizations/maps/`.
+
+`notebooks/data_processing.ipynb` and `analysis/pipeline.py` are the midterm catchment analysis (250, 500 and 1,000 m circles). They are not needed for the maps.
+
+Step 2 is slow (routing). `data/processed/` is gitignored, so you need to run it before step 3.
 
 ## Maps
 
 | File | What it shows |
 |---|---|
-| `maps/job_density_catchments.html` | Job density by tract and jobs inside 250, 500 and 1,000 m of each station |
-| `maps/job_loss_before_after.html` | Animated change in accessible jobs per station, walking or driving |
-| `maps/equity_catchments.html` | Block group demographics in each catchment next to each station's job loss |
+| `visualizations/maps/bart_catchments_demographics.html` | Block group demographics in each station catchment |
+| `visualizations/maps/station_job_access_by_cutoff.html` | Jobs reachable from each station before and after the cuts, by travel time cutoff |
 
-Each is one self-contained HTML file that loads Leaflet from a CDN, so it works when opened directly or embedded in the site.
+Each is one HTML file that works when opened directly or embedded in the site.
 
-## About `data/results/`
+## Result tables in the repo root
 
-`station_access_scenarios.csv` and `catchment_block_groups.geojson` hold the output of the second notebook (accessible jobs before and after the cuts, and block group demographics by catchment). They were recovered from the saved Folium output of that notebook, so the maps could be built without re-running the routing. To regenerate them from a fresh run, add this after the cell that builds `station_maps` and write the demographic block group layer the same way:
+`station_access_scenarios.csv` (jobs reachable per station, before and after the cuts, walking and driving), `station_scenarios_with_demographics.csv` (the same with catchment demographics), `catchment_block_groups.geojson` and `summary.json` (the numbers quoted in the README).
 
-```python
-frames = []
-for mode in ["walk", "drive"]:
-    sm = station_maps[mode]
-    frames.append(pd.DataFrame({
-        "station": sm["Station_Name"], "mode": mode,
-        "lat": sm.geometry.y, "lon": sm.geometry.x,
-        "jobs_pre_cut": sm[f"{mode}_accessible_jobs_pre_cut"],
-        "jobs_post_cut": sm[f"{mode}_accessible_jobs_post_cut"],
-        "jobs_lost": sm[f"{mode}_jobs_lost"],
-        "pct_jobs_lost": sm["pct_jobs_lost"]}))
-pd.concat(frames).to_csv("../data/results/station_access_scenarios.csv", index=False)
-```
-
-Note that the notebook fills missing values with 0 before this step. Millbrae has no post-cut result, which shows up as 0 jobs lost. In the saved CSV that row is left blank and the note column says so. Stations with no jobs reachable before the cuts have a blank percentage.
+Millbrae has no post-cut routing result. The notebook fills missing values with 0, so it would show as zero jobs lost; in the saved CSV that row is blank and the `note` column says so. Stations with no jobs reachable before the cuts have a blank percentage.
