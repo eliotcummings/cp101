@@ -97,13 +97,17 @@ Accessible jobs before and after the cuts, for stations with a before-and-after 
 | Drive | 45 min | 86,181 | 73,316 | 12,865 | 14.9% |
 | Drive | 60 min | 92,638 | 84,015 | 8,623 | 9.3% |
 
-At 45 minutes, riders who walk to BART will lose 11.3% of accessible jobs and riders who drive will lose 14.9%, as shown in Table 1 above. The loss is smaller at a 60-minute cutoff (6.1% and 9.3%) and larger at 30 minutes (15.2% and 21.5%). This is what we would expect if the longer wait pushes trips just over the line, where a longer cutoff leaves more slack to absorb it. 
+At 45 minutes, riders who walk to BART will lose 11.3% of accessible jobs and riders who drive will lose 14.9%, as shown in Figure 1 above. The loss is smaller at a 60-minute cutoff (6.1% and 9.3%) and larger at 30 minutes (15.2% and 21.5%). This is what we would expect if the longer wait pushes trips just over the line, where a longer cutoff leaves more slack to absorb it. 
 
-We also observe that the losses are concentrated in 10 of the 36 catchments and 15 of the 48 driving catchments, which lose half or more of their accessible jobs, and the five largest losses make up 61% of the walking total and 50% of the driving total. The largest losses in jobs are at Ashby (539 walking, 50.3%), El Cerrito Plaza (416, 55.3%), North Berkeley (372, 53.2%) and Downtown Berkeley (281, 63.3%). Driving adds Pleasant Hill/Contra Costa Centre, San Leandro (1,019, 50.3%), Lafayette (75.5% of 734) and Castro Valley (69.4% of 1,346). By contrast, stations in downtown Oakland and MacArthur lose under 1% (Lake Merritt, 12th St and 19th St at 0.0% to 0.2% walking). 
+**Figure 2.** Share of accessible jobs lost by income group of the station catchment (walking and driving)
+
+![BART stations and # of jobs no longer reachable after 45 minutes, walking and driving](visualizations/chart_top_station_losses.png)
+
+We also observe that the losses are concentrated in 10 of the 36 catchments and 15 of the 48 driving catchments (seen in both Figure 1 and Figure 2), which lose half or more of their accessible jobs, and the five largest losses make up 61% of the walking total and 50% of the driving total. The largest losses in jobs are at Ashby (539 walking, 50.3%), El Cerrito Plaza (416, 55.3%), North Berkeley (372, 53.2%) and Downtown Berkeley (281, 63.3%). Driving adds Pleasant Hill/Contra Costa Centre, San Leandro (1,019, 50.3%), Lafayette (75.5% of 734) and Castro Valley (69.4% of 1,346). By contrast, stations in downtown Oakland and MacArthur lose under 1% (Lake Merritt, 12th St and 19th St at 0.0% to 0.2% walking). 
 
 ## Job Accessibility and Income Levels
 
-**Figure 2:** Share of accessible jobs lost at 45 minutes, by income group of the station catchment (stations grouped into quarters by population-weighted median income of their catchments; 9 walk stations and 12 drive stations in each group).
+**Figure 3:** Share of accessible jobs lost at 45 minutes, by income group of the station catchment (stations grouped into quarters by population-weighted median income of their catchments; 9 walk stations and 12 drive stations in each group).
 
 | Income group | Walk: share lost | Drive: share lost |
 |---|---|---|
@@ -112,13 +116,13 @@ We also observe that the losses are concentrated in 10 of the 36 catchments and 
 | Third quarter | 6.3% | 18.9% |
 | Highest quarter | 17.9% | 5.5% |
 
-Following our null hypothesis, we find no clear link between a station's job loss and its catchment demographics based on our analysis. Across 36 walk and 48 drive catchments, the correlation between share lost and catchment income is not significant for driving or walking; With the share of Black residents correlation is -0.10 and -0.11 and  -0.17 and 0.03 with the share of Hispanic residents. Table 2 shows that neither the lowest nor the highest income catchments lose the most, and instead we find that the second quarter loses the most. Based on this evidence we conclude that losses are not concentrated in low income communities. 
+Following our null hypothesis, we find no clear link between a station's job loss and its catchment demographics based on our analysis. Across 36 walk and 48 drive catchments, the correlation between share lost and catchment income is not significant for driving or walking; With the share of Black residents correlation is -0.10 and -0.11 and  -0.17 and 0.03 with the share of Hispanic residents. Figure 3 shows that neither the lowest nor the highest income catchments lose the most, and instead we find that the second quarter loses the most. Based on this evidence we conclude that losses are not concentrated in low income communities. 
 
-**Figure 3.** Share of accessible jobs lost by income group of the station catchment (walking and driving)
+**Figure 4.** Share of accessible jobs lost by income group of the station catchment (walking and driving)
 
 ![Share of accessible jobs lost by income group of the station catchment, walking and driving](visualizations/chart_loss_vs_income.png)
 
-Figure 3 further shows the lack of significant correlation between median household income in catchment areas and share of reachable jobs lost after the service cuts, for both walking and driving. Though our analysis is thorough, with only a few dozen stations we also cannot rule out association between income level and losses from proposed BART service cuts. Because these are catchment-level figures, they say nothing about the people riding BART from any one block group. The income measure averages block-group medians weighted by population, which is not a true median, and leaves out the block groups with suppressed income.
+Figure 4 further shows the lack of significant correlation between median household income in catchment areas and share of reachable jobs lost after the service cuts, for both walking and driving. Though our analysis is thorough, with only a few dozen stations we also cannot rule out association between income level and losses from proposed BART service cuts. Because these are catchment-level figures, they say nothing about the people riding BART from any one block group. The income measure averages block-group medians weighted by population, which is not a true median, and leaves out the block groups with suppressed income.
 
 ## Limitations
 
