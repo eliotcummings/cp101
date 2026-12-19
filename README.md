@@ -25,26 +25,27 @@ BART is widely utilized as a commuter service, providing critical access to job 
 
 ## Missing Data and Dark Data Types
 
-**Data we know are missing:** Suppressed ACS incomes (above), Millbrae (20 accessible jobs before the cut and no routable result after it), and 12 stations with no accessible jobs before or after at any walking cutoff. We left Millbrae out of totals rather than counting it as zero loss, which would understate the cuts.
+**Data we know are missing:** Suppressed ACS incomes (above), Millbrae (20 accessible jobs before the cut and no routable result after it), and 12 stations with no accessible jobs before or after at any walking cutoff. We left Millbrae out of totals rather than counting it as zero loss, because leaving it in would understate the cuts.
 
-**Data we don't know are missing:** LODES leaves out self-employed and informal workers, who may be more common in lower-income areas. This would understate the number of jobs at stake for them.
+**Data we don't know are missing:** LODES leaves out self-employed and informal workers, who may be more common in lower-income areas and has been complicated by contracted remote work after COVID-19. This missing data would understate the number of jobs at stake for those workers.
 
-**Choosing just some cases:** We include only block groups whose centroid snaps within 500 m of a reachable street node. Only 37 of 49 stations have any block group within a half-mile walk. The 12 without are mostly suburban end-of-line stations (for example Antioch, Pittsburg/Bay Point, Fremont and Walnut Creek), so our walking results say nothing about riders there.
+**Choosing just some cases:** We include only block groups whose centroid snaps within 500 m of a reachable street node. Only 37 of 49 stations have any block group within a half-mile walk. The 12 without are mostly suburban end-of-line stations (ie Antioch, Pittsburg/Bay Point, Fremont and Walnut Creek), so our walking results say nothing about riders there.
 
 **Missing what matters:** We have no ridership by origin, car ownership, or remote work. Someone who works from home loses nothing from a longer wait.
 
 **Data which might have been:** We model a service cut that has not happened, so there is no observed outcome to check against.
 
 **Changes with time:** Jobs and incomes are from 2023 and the scenario is for 2027.
-Definitions of data. "Accessible" is a yes-or-no test at a fixed cutoff, so a 44-minute trip counts the same as a 10-minute one.
 
-**Measurement error and obscured data:** ACS estimates have margins of error, and LODES adds noise to protect privacy. Its OD file is partly built from synthetic data (___ confirm wording in the LODES technical documentation).
+**Definitions of data:** "Accessible" is a yes-or-no test at a fixed cutoff, so a 44-minute trip counts the same as a 10-minute one.
+
+**Measurement error and obscured data:** ACS estimates have margins of error, and LODES adds noise to protect privacy. Its OD file is partly built from synthetic data.
 
 **Extrapolating beyond your data:** Our results apply to commute links in these five counties, in the 2023 baseline, and should not be extended to other trips or other years.
 
 ## Method
 
-1. **Download and clean** (`analysis/data_download.py`, `analysis/pipeline.py`). Every cleaning step logs its row counts before and after (see `data/processed/cleaning_log.csv`).
+**Pipeline:** analysis/data_download.py fetches the raw files and analysis/pipeline.py cleans them. notebooks/data_exploration_processing_2.ipynb builds the catchments and runs the routing, and notebooks/visualizations.ipynb builds the maps. ___ (name main.py or main.ipynb here once it runs the whole workflow). The details of the cleaning are laid out in the following chart.
 
 | Step | Records Before | Records After | Reasoning |
 |---|---|---|---|
@@ -58,35 +59,58 @@ Definitions of data. "Accessible" is a yes-or-no test at a fixed cutoff, so a 44
 | Keep LODES OD pairs with both ends in these block groups | ___ | ___ | The routing needs both ends inside the study area |
 | Remove OD pairs within one block group or one station | ___ | ___ | These trips do not use BART |
 
-2. **Station catchments.** Walking circles of 250, 500 and 1,000 m give a first look at jobs near each station. The full analysis uses street-network walksheds (half a mile) and 15-minute drive-sheds, built in `notebooks/data_exploration_processing_2.ipynb`.
-3. **Accessibility before and after.** Block groups inside a catchment are linked to the station, BART travel times come from GTFS, and a job counts as accessible if the whole trip fits within 45 minutes. The service cut is modeled by raising expected waiting times to match the 30-minute headways.
-4. **Equity layer.** ACS demographics for the block groups in each catchment are shown next to each station's job loss.
-5. **Maps** (`analysis/maps.py`, `build_maps.py`). One command rebuilds every map from the files in `data/`.
-
-**Pipeline:** analysis/data_download.py fetches the raw files and analysis/pipeline.py cleans them. notebooks/data_exploration_processing_2.ipynb builds the catchments and runs the routing, and notebooks/visualizations.ipynb builds the maps. ___ (name main.py or main.ipynb here once it runs the whole workflow).
-
 **Projection:** All distance work uses EPSG:26910, NAD83 / UTM Zone 10N. It is measured in meters and covers the whole Bay Area in one zone with little distortion, so snapping distances and areas are accurate. We did not use a state-wide equal-area projection (EPSG:3310) because we need accurate distances more than areas.
 
 **Spatial joins:** Two spatial operations carry the final results.
-
-**Block groups to station catchments:** We snap each block group's population-weighted centroid to the nearest street node (at most 500 m away) and keep it if that node is reachable from a station: within half a mile on the walking network, or within 15 minutes on the driving network. Of 4,191 block groups, 191 were assigned to 37 walk catchments and 786 to 49 drive catchments. Each block group goes to its nearest station by network cost, so it is never counted twice. We chose network distance over a simple buffer because a circle ignores rivers, freeways and hills. The alternative, a straight-line buffer, is what we used in the midterm.
-Stations to tracts (gpd.sjoin, inner join, predicate within, in pipeline.py): all 50 stations matched exactly one tract, which gives each station its county.
+Block groups to station catchments: We snap each block group's population-weighted centroid to the nearest street node (at most 500 m away) and keep it if that node is reachable from a station: within half a mile on the walking network, or within 15 minutes on the driving network. Of 4,191 block groups, 191 were assigned to 37 walk catchments and 786 to 49 drive catchments. Each block group goes to its nearest station by network cost, so it is never counted twice. We chose network distance over a simple buffer because a circle ignores rivers, freeways and hills. Stations to tracts (gpd.sjoin, inner join, predicate within, in pipeline.py): all 50 stations matched exactly one tract, which gives each station its county.
 
 **Accessibility:** We use r5py with BART GTFS to compute station-to-station travel times for a Tuesday morning departure window (7:30 to 8:30 am, with at most 5 minutes of walking at each end). A commute link is the number of workers (LODES OD, all jobs, 2023) living in one block group and working in another. A link is accessible when the home block group's station and the workplace block group's station are connected within the cutoff. Workplaces are always assigned through the walk catchment. We compute this for the baseline timetable and again after the cut, at cutoffs of 30, 45 and 60 minutes. We use 45 minutes as the main result and the other two as a sensitivity check.
 
-**Modeling the cut:** BART's GTFS lists each departure separately, so we could not simply edit a headway. Instead, we raised the expected wait to match a train every 30 minutes on the three lines and removed the Red and Green lines from routing. The alternative, rewriting the timetable itself, was not feasible with this data.
+**Modeling the cut:** BART's GTFS lists each departure separately, so we could not simply edit a headway, and instead we raised the expected wait to match a train every 30 minutes on the three lines and removed the Red and Green lines from routing. The alternative, rewriting the timetable itself, was not feasible with this data.
 
-**Validation:** The code asserts that each block group has a single assigned station and that joins are many-to-one. We checked that results move in the expected direction as the cutoff changes (below). ___ (add any spot checks, for example comparing a station's routed time against BART's published schedule).
+**Validation:** The code asserts that each block group has a single assigned station and that joins are many-to-one. We checked that results move in the expected direction as the cutoff changes. 
 
-**Alternatives we did not use:** Tracts would be coarser and blur catchment edges, and census blocks are finer but have no ACS data. We report totals and shares rather than means of station values. We use Pearson correlation as a descriptive check, not as a model. The demographics map uses equal-interval classes (eight classes spanning each variable's observed range), so a given color step means the same percentage-point difference everywhere on the map. ___ (confirm this is your reason). Equal intervals can put most block groups in the lowest classes when a variable is skewed, as the shares of Black and Hispanic residents are. Quantile classes would spread them out, but would give different step sizes in different parts of the legend.
+**Alternatives we did not use:** Tracts would be coarser and blur catchment edges, and census blocks are finer but have no ACS data. We report totals and shares rather than means of station values, using the Pearson correlation as a descriptive check, not as a model. The demographics map uses equal-interval classes (eight classes spanning each variable's observed range), so a given color step means the same percentage-point difference everywhere on the map. Equal intervals can put most block groups in the lowest classes when a variable is skewed, as the shares of Black and Hispanic residents are. Quantile classes would spread them out, but would give different step sizes in different parts of the legend.
 
 ## Visualization 1: BART Catchments 
 
 <iframe src="visualizations/maps/bart_catchments_demographics.html" width="100%" height="650" style="border: 1px solid #ddd; border-radius: 8px;" title="45-Minute Station Job Accessibility Map"></iframe>
 
+Figure 1 introduces the catchments. The walk catchments hold 230,966 residents and the drive catchments 1,079,658. Most of the area shown is in Alameda and Contra Costa counties. 
+
 ## Visualization 2: 45-Minute Employment Accessibility by BART Station
 
 <iframe src="visualizations/maps/station_job_access_by_cutoff.html" width="100%" height="650" style="border: 1px solid #ddd; border-radius: 8px;" title="45-Minute Station Job Accessibility Map"></iframe>
+
+Accessible jobs before and after the cuts, for stations with a before-and-after result (36 walking, 48 driving; 46 driving at 30 minutes).
+
+## Table 1: Accessible jobs before and after the cuts, for stations with a before-and-after result (36 walking, 48 driving; 46 driving at 30 minutes).
+
+| Mode | Cutoff | Jobs before | Jobs after | Lost | Share lost |
+|---|---|---|---|---|---|
+| Walk | 30 min | 22,797 | 19,335 | 3,462 | 15.2% |
+| Walk | 45 min | 25,752 | 22,848 | 2,904 | 11.3% |
+| Walk | 60 min | 26,637 | 25,008 | 1,629 | 6.1% |
+| Drive | 30 min | 71,415 | 56,090 | 15,325 | 21.5% |
+| Drive | 45 min | 86,181 | 73,316 | 12,865 | 14.9% |
+| Drive | 60 min | 92,638 | 84,015 | 8,623 | 9.3% |
+
+At 45 minutes, riders who walk to BART will lose 11.3% of accessible jobs and riders who drive will lose 14.9%, as shown in Table 1 above. The loss is smaller at a 60-minute cutoff (6.1% and 9.3%) and larger at 30 minutes (15.2% and 21.5%). This is what we would expect if the longer wait pushes trips just over the line, where a longer cutoff leaves more slack to absorb it. 
+
+We also observe that the losses are concentrated in 10 of the 36 catchments and 15 of the 48 driving catchments, which lose half or more of their accessible jobs, and the five largest losses make up 61% of the walking total and 50% of the driving total. The largest losses in jobs are at Ashby (539 walking, 50.3%), El Cerrito Plaza (416, 55.3%), North Berkeley (372, 53.2%) and Downtown Berkeley (281, 63.3%). Driving adds Pleasant Hill/Contra Costa Centre, San Leandro (1,019, 50.3%), Lafayette (75.5% of 734) and Castro Valley (69.4% of 1,346). By contrast, stations in downtown Oakland and MacArthur lose under 1% (Lake Merritt, 12th St and 19th St at 0.0% to 0.2% walking). 
+
+## Table 2: Share of accessible jobs lost at 45 minutes, by income group of the station catchment (stations grouped into quarters by population-weighted median income of their catchments; 9 walk stations and 12 drive stations in each group).
+
+| Income group | Walk: share lost | Drive: share lost |
+|---|---|---|
+| Lowest quarter | 9.2% | 5.6% |
+| Second quarter | 23.7% | 27.1% |
+| Third quarter | 6.3% | 18.9% |
+| Highest quarter | 17.9% | 5.5% |
+
+Following our null hypothesis, we find no clear link between a station's job loss and its catchment demographics based on our analysis. Across 36 walk and 48 drive catchments, the correlation between share lost and catchment income is not significant for driving or walking; With the share of Black residents correlation is -0.10 and -0.11 and  -0.17 and 0.03 with the share of Hispanic residents. Table 2 shows that neither the lowest nor the highest income catchments lose the most, and instead we find that the second quarter loses the most. Based on this evidence we conclude that losses are not concentrated in low income communities. 
+
+Though our analysis is thorough, with only a few dozen stations we also cannot rule out association between income level and losses from proposed BART service cuts. Because these are catchment-level figures, they say nothing about the people riding BART from any one block group. The income measure averages block-group medians weighted by population, which is not a true median, and leaves out the block groups with suppressed income.
 
 ## Limitations
 
