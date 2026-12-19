@@ -84,7 +84,9 @@ Figure 1 introduces the catchments. The walk catchments hold 230,966 residents a
 
 Accessible jobs before and after the cuts, for stations with a before-and-after result (36 walking, 48 driving; 46 driving at 30 minutes).
 
-## Table 1: Accessible jobs before and after the cuts, for stations with a before-and-after result (36 walking, 48 driving; 46 driving at 30 minutes).
+## Walk and Drive Cut-offs By Time
+
+**Figure 1:** Accessible jobs before and after the cuts, for stations with a before-and-after result (36 walking, 48 driving; 46 driving at 30 minutes).
 
 | Mode | Cutoff | Jobs before | Jobs after | Lost | Share lost |
 |---|---|---|---|---|---|
@@ -99,7 +101,9 @@ At 45 minutes, riders who walk to BART will lose 11.3% of accessible jobs and ri
 
 We also observe that the losses are concentrated in 10 of the 36 catchments and 15 of the 48 driving catchments, which lose half or more of their accessible jobs, and the five largest losses make up 61% of the walking total and 50% of the driving total. The largest losses in jobs are at Ashby (539 walking, 50.3%), El Cerrito Plaza (416, 55.3%), North Berkeley (372, 53.2%) and Downtown Berkeley (281, 63.3%). Driving adds Pleasant Hill/Contra Costa Centre, San Leandro (1,019, 50.3%), Lafayette (75.5% of 734) and Castro Valley (69.4% of 1,346). By contrast, stations in downtown Oakland and MacArthur lose under 1% (Lake Merritt, 12th St and 19th St at 0.0% to 0.2% walking). 
 
-## Table 2: Share of accessible jobs lost at 45 minutes, by income group of the station catchment (stations grouped into quarters by population-weighted median income of their catchments; 9 walk stations and 12 drive stations in each group).
+## Job Accessibility and Income Levels
+
+**Figure 2:** Share of accessible jobs lost at 45 minutes, by income group of the station catchment (stations grouped into quarters by population-weighted median income of their catchments; 9 walk stations and 12 drive stations in each group).
 
 | Income group | Walk: share lost | Drive: share lost |
 |---|---|---|
@@ -109,6 +113,10 @@ We also observe that the losses are concentrated in 10 of the 36 catchments and 
 | Highest quarter | 17.9% | 5.5% |
 
 Following our null hypothesis, we find no clear link between a station's job loss and its catchment demographics based on our analysis. Across 36 walk and 48 drive catchments, the correlation between share lost and catchment income is not significant for driving or walking; With the share of Black residents correlation is -0.10 and -0.11 and  -0.17 and 0.03 with the share of Hispanic residents. Table 2 shows that neither the lowest nor the highest income catchments lose the most, and instead we find that the second quarter loses the most. Based on this evidence we conclude that losses are not concentrated in low income communities. 
+
+**Figure 3.** Share of accessible jobs lost by income group of the station catchment (walking and driving)
+
+![Share of accessible jobs lost by income group of the station catchment, walking and driving](visualizations/chart_loss_vs_income.png)
 
 Though our analysis is thorough, with only a few dozen stations we also cannot rule out association between income level and losses from proposed BART service cuts. Because these are catchment-level figures, they say nothing about the people riding BART from any one block group. The income measure averages block-group medians weighted by population, which is not a true median, and leaves out the block groups with suppressed income.
 
